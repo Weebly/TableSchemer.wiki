@@ -37,4 +37,34 @@ builder.buildScheme { (scheme: BasicScheme<InputFieldCell>) in
 
 When creating a custom Scheme, you aren't forced to use Generics like the built-in Schemes, but it is recommended. More details on that in Creating Custom Schemes.
 
+## Handling Selection
+
+TableScheme allows you to set selection handlers on your Scheme classes. Because TableScheme conforms to UITableViewDataSource, and selection is part of UITableViewDelegate, you'll have to forward selection from your delegate to the TableScheme class. This was designed this way so you can keep your view controller the delegate, as is typical, and use the TableScheme for the datasource.
+
+Selections are handled by the TableScheme like so:
+
+```swift
+func tableView(tableView: UITableView!, didSelectRowAtIndexPath indexPath: NSIndexPath!) {
+    tableScheme.handleSelectionInTableView(tableView, forIndexPath: indexPath)
+}
+```
+
+## Handling Height
+
+If you aren't handling height through Auto Layout you can have height handled by your scheme objects. Each Scheme object handles height in its own way. See the Built-in Schemes section for more details on that. 
+
+Because TableScheme conforms to UITableViewDataSource, and selection is part of UITableViewDelegate, you'll have to forward height calculations from your delegate to the TableScheme class. This was designed this way so you can keep your view controller the delegate, as is typical, and use the TableScheme for the datasource.
+
+```swift
+tableView(tableView: UITableView!, heightForRowAtIndexPath indexPath: NSIndexPath!) -> CGFloat {
+    return tableScheme.heightInTableView(tableView, forIndexPath: indexPath)
+}
+```
+
 ## Built-in Schemes
+
+These are the Scheme classes that are currently provided by TableSchemer
+
+### BasicScheme
+
+This is your most basic scheme
