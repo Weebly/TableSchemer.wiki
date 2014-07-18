@@ -16,7 +16,7 @@ let tableScheme = TableScheme() { (builder) in
         }
     }
 }
-`
+```
 
 For more details on using TableSchemer and it's built in Schemes check out our Using Table Schemer page.
 For more details on creating your own TableSchemer schemes check out our Custom Schemes page.
