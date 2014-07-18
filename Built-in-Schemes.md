@@ -1,8 +1,8 @@
 These are the Scheme classes that are currently provided by TableSchemer. Note that in each section, handling height and selection are dependent on the delegate forwarding these tasks to the TableScheme instance.
 
-### BasicScheme
+## BasicScheme
 
-This is your most basic scheme type. It represents a single cell, and is probably the most common Scheme you'll use.
+This is your most basic scheme type. It represents a single cell, and is probably the most common Scheme you'll use. It takes a single Generic type that represents to cell type.
 
 A BasicScheme requires a reuseIdentifier and a configurationHandler. The reuseIdentifier is used to dequeue a cell, and the configurationHandler is called when the cell is configured.
 
@@ -13,7 +13,7 @@ Example:
 ```swift
 builder.buildScheme { (scheme: BasicScheme) in
     scheme.reuseIdentifier = "ReuseIdentifier"
-    scheme.height = 80.0
+    scheme.height = .Custom(80.0)
     scheme.configurationHandler = { (cell) in
         cell.textLabel.text = "Tap here to see the next controller"
         cell.accessoryType = .DisclosureIndicator
@@ -22,6 +22,46 @@ builder.buildScheme { (scheme: BasicScheme) in
     scheme.selectionHandler = { [unowned(unsafe) self] (cell, scheme) in
         let controller = SomeViewController()
         self.navigationController.pushViewController(controller, animated: true)
+    }
+}
+```
+
+## AccordionScheme
+
+This scheme allows you to have a single cell that expands into multiple cells to allow an interface similar to dropdown selection. It inherits from BasicScheme, and requires two Generic types. The first is the type of cell used for the accordion when it isn't expanded, and the second is the type of the cells used when the accordion is expanded. Accordions are allowed to have a different cell type for each expanded cell, and if you're taking advantage of that feature you'll have to make this type the root cell type of all the accordion cells.
+
+An AccordionScheme requires accordionReuseIdentifiers (an array of reuse identifiers for each expanded cell. This array also represents how many expanded cells there are), and an accordionConfigurationHandler to configure the expanded cells. These are required in addition to the BasicScheme requirements since AccordionScheme subclasses it.
+
+An AccordionScheme also supports accordionHeights (An array of RowHeight objects representing the height of each expanded cell), and an accordionSelectionHandler (Called when an expanded accordion cell is selected)
+
+**Important**: The TableScheme must be asked to handle selection for the interactive functionality of AccordionScheme to work.
+
+Example:
+
+```swift
+builder.buildSchemeSet { (builder) in
+    builder.name = "Accordion Sample"
+    
+    builder.buildScheme { (scheme: AccordionScheme) in
+        scheme.reuseIdentifier = "ReuseIdentifier"
+        scheme.accordionReuseIdentifiers = [String](count: 3, repeatedValue: "ReuseIdentifier")
+        scheme.height = .Custom(44.0)
+        scheme.accordionHeights = [.UseTable, .Custom(88.0)]
+        scheme.configurationHandler = { (cell) in 
+            // Configure the cell
+        }
+        
+        scheme.selectionHandler = { (cell, scheme) in
+            // Called when the collapsed cell is tapped
+        }
+        
+        scheme.accordionConfigurationHandler = { (cell, index) in
+            // Called when an expanded cell is being configured
+        }
+        
+        scheme.accordionSelectionHandler = {  (cell, scheme, selectedIndex) in
+            // Called when an expanded cell is tapped
+        }
     }
 }
 ```
