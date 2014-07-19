@@ -65,3 +65,11 @@ builder.buildSchemeSet { (builder) in
     }
 }
 ```
+
+## ArrayScheme
+
+This scheme allows you to embed an array of cells in your table with one scheme. It takes two Generics. The first is the type of object stored in the array, and the second is the type of cell that will be shown to the user.
+
+An ArrayScheme requires a reuseIdentifier, objects (An array of the objects that will be used), and a configurationHandler which will be called when the cell is configured.
+
+An ArrayScheme also supports a heightHandler (A closure called when height for the cell is requested; passes in the object), and a selectionHandler for when the row is selected.
