@@ -72,4 +72,55 @@ This scheme allows you to embed an array of cells in your table with one scheme.
 
 An ArrayScheme requires a reuseIdentifier, objects (An array of the objects that will be used), and a configurationHandler which will be called when the cell is configured.
 
-An ArrayScheme also supports a heightHandler (A closure called when height for the cell is requested; passes in the object), and a selectionHandler for when the row is selected.
+An ArrayScheme also supports a heightHandler (A closure called when height for the cell is requested; passes in the object), and a selectionHandler for when a row is selected.
+
+Example:
+
+```swift
+builder.buildScheme { (scheme: ArrayScheme<String, UITableViewCell>) in
+    scheme.reuseIdentifier = "ReuseIdentifier"
+    scheme.objects = ["Foo", "Bar"]
+    
+    scheme.heightHandler = { (object) in
+        return .Custom(44.0)
+    }
+    
+    scheme.configurationHandler = { (cell, object) in
+        // Configure the cell
+    }
+    
+    scheme.selectionHandler = { (cell, scheme, object) in
+        // Handle selection of a cell
+    }
+}
+```
+
+## RadioScheme
+
+This scheme allows you to present a group of cells that act similar to a radio group. One cell is allowed to be selected at a time, and the selected cell will set the accessoryType to .Checkmark. 
+
+A RadioScheme requires an array of reuseIdentifiers (which will also dictate how many cells the RadioScheme has), and a configurationHandler which will be called for each cell in the RadioScheme.
+
+A RadioScheme also supports an array of heights, and a selectionHandler for when a row is selected.
+
+**Important**: The TableScheme must be asked to handle selection for the interactive functionality of RadioScheme to work.
+
+Example:
+
+```swift
+builder.buildScheme { (scheme: RadioScheme) in
+    scheme.reuseIdentifiers = [String](count: 3, repeatedValue: "ReuseIdentifier")
+    
+    scheme.configurationHandler = { (cell, index) in
+        // Configure the cell
+    }
+    
+    scheme.selectionHandler = { (cell, scheme, index) in
+        // Handle selection of the cell
+    }
+}
+```
+
+## Custom Schemes
+
+Be sure to check out how to create custom schemes if none of the built-in schemes seem appropriate!
