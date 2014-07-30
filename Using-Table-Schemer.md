@@ -65,7 +65,7 @@ tableView(tableView: UITableView!, heightForRowAtIndexPath indexPath: NSIndexPat
 }
 ```
 
-## Interactions
+## Interactions Inside Cells
 
 If you're interacting with views inside the cell through Target/Action or some other mechanism other than cell selection you may need to know which scheme is triggering it. Here's a basic of a method used to handle switches from multiple schemes:
 
