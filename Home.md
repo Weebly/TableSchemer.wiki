@@ -20,3 +20,7 @@ let tableScheme = TableScheme() { (builder) in
 
 For more details on using TableSchemer and it's built in Schemes check out our [Using Table Schemer](wiki/Using-Table-Schemer) page.
 For more details on creating your own TableSchemer schemes check out our [Creating Custom Schemes](wiki/Creating-Custom-Schemes) page.
+
+## Questions?
+
+Check out our Contact section for ways to get in touch.
