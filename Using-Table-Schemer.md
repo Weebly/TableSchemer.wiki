@@ -61,4 +61,22 @@ tableView(tableView: UITableView!, heightForRowAtIndexPath indexPath: NSIndexPat
 }
 ```
 
-Check out the Built-in Schemes page for details about each Scheme provided with TableSchemer.
+## Interactions
+
+If you're interacting with views inside the cell through Target/Action or some other mechanism other than cell selection you may need to know which scheme is triggering it. Here's a basic of a method used to handle switches from multiple schemes:
+
+```swift
+func switcherUpdated(switcher: UISwitch) {
+    if let scheme = tableScheme.schemeContainingView(switcher) {
+        if scheme === self.firstSwitchScheme {
+            self.wifiEnabled = switcher.on
+        } else if scheme === self.secondSwitchScheme {
+            self.bluetoothEnabled = switcher.on
+        }
+    }
+}
+```
+
+You can see the full source code for that example in the example project in AdvancedTableSchemeViewController.swift.
+
+Check out the [Built-in Schemes](wiki/Built-in-Schemes) page for details about each Scheme provided with TableSchemer.
