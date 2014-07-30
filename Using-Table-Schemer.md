@@ -77,6 +77,18 @@ func switcherUpdated(switcher: UISwitch) {
 }
 ```
 
-You can see the full source code for that example in the example project in AdvancedTableSchemeViewController.swift.
+Sometimes though, you'll be working with an ArrayScheme or RadioScheme. In those instances you may need to know which item within those schemes was selected. Here's how you'd find that:
+
+```swift
+func buttonPressed(button: UIButton) {
+    if let tuple = tableScheme.schemeWithIndexContainingView(button) {
+        if tuple.scheme === self.buttonsScheme {
+            let object = self.buttonsScheme.objects![tuple.index]
+        }
+    }
+}
+```
+
+You can see the full source code for those examples in the example project in AdvancedTableSchemeViewController.swift.
 
 Check out the [Built-in Schemes](wiki/Built-in-Schemes) page for details about each Scheme provided with TableSchemer.
