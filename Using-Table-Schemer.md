@@ -95,4 +95,4 @@ func buttonPressed(button: UIButton) {
 
 You can see the full source code for those examples in the example project in AdvancedTableSchemeViewController.swift.
 
-Check out the [Built-in Schemes](wiki/Built-in-Schemes) page for details about each Scheme provided with TableSchemer.
+Check out the [Built-in Schemes](Built-in-Schemes) page for details about each Scheme provided with TableSchemer.
