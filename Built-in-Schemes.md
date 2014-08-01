@@ -123,4 +123,4 @@ builder.buildScheme { (scheme: RadioScheme) in
 
 ## Custom Schemes
 
-Be sure to check out how to create custom schemes if none of the built-in schemes seem appropriate!
+Be sure to check out how to [create custom schemes](Creating-Custom-Schemes) if none of the built-in schemes seem appropriate!
