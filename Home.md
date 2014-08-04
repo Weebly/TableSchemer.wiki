@@ -23,4 +23,4 @@ For more details on creating your own TableSchemer schemes check out our [Creati
 
 ## Questions?
 
-Check out our Contact section for ways to get in touch.
+Check out our [Contact](../#contact) section for ways to get in touch.
