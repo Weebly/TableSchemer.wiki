@@ -40,4 +40,4 @@ You should also overload ```public func ==(lys: YourScheme, rhs: YourScheme) -> 
 
 ### Questions
 
-If you have any questions about creating custom schemes you can contact us. You can also refer to the built-in schemes as a reference. Happy coding!
+If you have any questions about creating custom schemes you can [contact us](./). You can also refer to the built-in schemes as a reference. Happy coding!
