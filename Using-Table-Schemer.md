@@ -48,7 +48,7 @@ TableScheme allows you to set selection handlers on your Scheme classes. Because
 Selections are handled by the TableScheme like so:
 
 ```swift
-func tableView(tableView: UITableView!, didSelectRowAtIndexPath indexPath: NSIndexPath!) {
+func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
     tableScheme.handleSelectionInTableView(tableView, forIndexPath: indexPath)
 }
 ```
@@ -60,7 +60,7 @@ If you aren't handling height through Auto Layout you can have height handled by
 Because TableScheme conforms to UITableViewDataSource, and selection is part of UITableViewDelegate, you'll have to forward height calculations from your delegate to the TableScheme class. This was designed this way so you can keep your view controller the delegate, as is typical, and use the TableScheme for the datasource.
 
 ```swift
-tableView(tableView: UITableView!, heightForRowAtIndexPath indexPath: NSIndexPath!) -> CGFloat {
+tableView(tableView: UITableView, heightForRowAtIndexPath indexPath: NSIndexPath) -> CGFloat {
     return tableScheme.heightInTableView(tableView, forIndexPath: indexPath)
 }
 ```
