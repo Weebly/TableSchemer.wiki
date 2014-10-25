@@ -27,4 +27,4 @@ Keep in mind that you may need to have self be unowned when setting configuratio
 
 ## Questions?
 
-Check out our [Contact](./#contact) section for ways to get in touch.
+Check out our [Contact](../#contact) section for ways to get in touch.
