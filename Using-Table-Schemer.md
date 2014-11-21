@@ -141,7 +141,7 @@ Please note it is an error to call the tableScheme animation methods inside of t
 
 In some cases you may want to alter a scheme after it has been built. This is particularly true for the builtin ArrayScheme, where the data tends to be more dynamic. To faciliate changing a scheme, more particularly the rows the scheme represents, there are two methods on the TableScheme class.
 
-The first is the lower-level, explicitly-defined animation method ```swift animateChangesToScheme(scheme: Scheme, inTableView tableView: UITableView, withChangeHandler changeHandler: (animator: SchemeRowAnimator) -> Void) ```. This method provides you a SchemeRowAnimator class, which is where you send animation instructions. Here's an example of using this method (you can see it in use in the sample project):
+The first is the lower-level, explicitly-defined animation method ```animateChangesToScheme(scheme: Scheme, inTableView tableView: UITableView, withChangeHandler changeHandler: (animator: SchemeRowAnimator) -> Void) ```. This method provides you a SchemeRowAnimator class, which is where you send animation instructions. Here's an example of using this method (you can see it in use in the sample project):
 
 ```swift
 // self.toggledArrayScheme.objects was configured to be [1,2,3,4,5,6,7,8,9] at build time
@@ -177,7 +177,7 @@ self.toggledArrayToggled = !self.toggledArrayToggled
 
 When you create your animations you only care about how you are moving items around inside your scheme. You don't need to worry about the state of schemes above the one you are altering. This leads to really simple row animation logic. Don't forget to also update your data in this method or the inserted rows won't pick up on their correct data!
 
-However, if you don't care about giving explicit animations to each row, you can use another method on TableScheme that will take a snapshot of how the rows look before a block, run a block where changes occur, and then infer the changes and create the animations for you: ```swift animateChangesToScheme<T: Scheme where T: InferrableRowAnimatableScheme>(scheme: T, inTableView tableView: UITableView, withAnimation animation: UITableViewRowAnimation = .Automatic, withChangeHandler changeHandler: () -> Void) ```.
+However, if you don't care about giving explicit animations to each row, you can use another method on TableScheme that will take a snapshot of how the rows look before a block, run a block where changes occur, and then infer the changes and create the animations for you: ``` animateChangesToScheme<T: Scheme where T: InferrableRowAnimatableScheme>(scheme: T, inTableView tableView: UITableView, withAnimation animation: UITableViewRowAnimation = .Automatic, withChangeHandler changeHandler: () -> Void) ```.
 
 With this method you pass in a row animation you want, and make your changes to the scheme in the changeHandler. The one requirement of it is that your scheme conform to InferrableRowAnimatableScheme, which allows the method to determine an array of identifiers for your scheme. That method should return one identifier per existing row. Here's an example of using this method (you can see something similar in the sample project):
 
