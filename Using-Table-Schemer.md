@@ -5,14 +5,12 @@ The primary class in TableSchemer is the TableScheme class. This class implement
 The recommended approach to creating a TableScheme is using the closure syntax provided by the init(buildHandler) convenience initializer. This allows you to group the table scheme creation in one block, and visually see how the layout of the table will look. Here's an example of creating a single BasicScheme cell:
 
 ```swift
-let tableScheme = TableScheme() { (builder) in
-    builder.buildSchemeSet { (builder) in
-        builder.name = "Section Header"
+let tableScheme = TableScheme(tableView: tableView) { builder in
+    builder.buildSchemeSet { builder in
+        builder.headerText = "Section Header"
                 
-        builder.buildScheme { (scheme: BasicScheme) in
-            scheme.reuseIdentifier = "CellIdentifier"
-                    
-            scheme.configurationHandler = { (cell) in
+        builder.buildScheme { (scheme: BasicSchemeBuilder) in                    
+            scheme.configurationHandler = { cell in
                 cell.textLabel.text = "My Cell"
             }
         }
@@ -20,13 +18,11 @@ let tableScheme = TableScheme() { (builder) in
 }
 ```
 
-Note that the ReuseIdentifier used must be registered with the UITableView instance that the tableScheme is the data source for, or the cell won't be able to be created.
+Each SchemeBuilder object has a createScheme method that creates the Scheme if it has all the required properties configured on it. This property is checked by the builder object before instantiating the SchemeSet. If it doesn't have the correct properties, an error will be thrown that is force-tried. This allows you to be sure your scheme is configured correctly at development time.
 
-Each Scheme object has an isValid property. This property determines if the Scheme has all the required properties configured on it. This property is checked by the builder object before instantiating the SchemeSet. If it doesn't have the correct properties, an assertion will be thrown. This allows you to be sure your scheme is configured correctly at development time. If the TableScheme is created in Release builds, and it doesn't pass validation, it won't be added to the SchemeSet.
+## Scheme Builders use lots of optionals
 
-## Schemes use lots of optionals
-
-Schemes make heavy use of optionals to allow easy configuration. However, every scheme has some required information. By using the builder closures we'll call isValid on the scheme object before adding it to the SchemeSet to ensure all the required properties for that scheme are defined. 
+Scheme Builders make heavy use of optionals to allow easy configuration. However, every scheme has some required information. The Scheme Builder will throw an error if it doesn't have one of the required properties. 
 
 ## Schemes are Generic
 
@@ -35,7 +31,7 @@ All built-in Scheme objects require at least one generic type to represent the U
 If your Scheme is just a regular UITableViewCell, you don't need to provide the generic, as shown above. If it does, you'll just pass the type like so:
 
 ```swift
-builder.buildScheme { (scheme: BasicScheme<InputFieldCell>) in 
+builder.buildScheme { (scheme: BasicSchemeBuilder<InputFieldCell>) in 
 }
 ```
 
@@ -43,13 +39,13 @@ When creating a custom Scheme, you aren't forced to use Generics like the built-
 
 ## Handling Selection
 
-TableScheme allows you to set selection handlers on your Scheme classes. Because TableScheme conforms to UITableViewDataSource, and height is part of UITableViewDelegate, you'll have to forward selection from your delegate to the TableScheme class. This was designed this way so you can keep your view controller the delegate, as is typical, and use the TableScheme for the datasource.
+TableScheme allows you to set selection handlers on your Scheme classes. TableScheme conforms to UITableViewDelegate and sets itself as the delegate on instantiation. If you need to set another delegate for the table view you'll have to forward selection from your delegate to the TableScheme class. 
 
 Selections are handled by the TableScheme like so:
 
 ```swift
 func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
-    tableScheme.handleSelectionInTableView(tableView, forIndexPath: indexPath)
+    tableScheme.tableView(tableView, didSelectRowAtIndexPath: indexPath)
 }
 ```
 
@@ -57,11 +53,11 @@ func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSInde
 
 If you aren't handling height through Auto Layout you can have height handled by your scheme objects. Each Scheme object handles height in its own way. See the Built-in Schemes section for more details on that. 
 
-Because TableScheme conforms to UITableViewDataSource, and selection is part of UITableViewDelegate, you'll have to forward height calculations from your delegate to the TableScheme class. This was designed this way so you can keep your view controller the delegate, as is typical, and use the TableScheme for the datasource.
+TableScheme conforms to UITableViewDelegate and sets itself as the delegate on instantiation. If you need to set another delegate for the table view you'll have to forward height from your delegate to the TableScheme class. 
 
 ```swift
-tableView(tableView: UITableView, heightForRowAtIndexPath indexPath: NSIndexPath) -> CGFloat {
-    return tableScheme.heightInTableView(tableView, forIndexPath: indexPath)
+func tableView(tableView: UITableView, heightForRowAtIndexPath indexPath: NSIndexPath) -> CGFloat {
+    return tableScheme.tableView(tableView, heightForRowAtIndexPath: indexPath)
 }
 ```
 
@@ -99,7 +95,7 @@ You can see the full source code for those examples in the example project in Ad
 
 Schemes and SchemeSets both have the concept of visibility. Schemes and SchemeSets that are set as hidden do not show up in the table view, and are not counted towards the number of rows and sections in the table view.
 
-You should define the initial state of the these classes when constructing the TableScheme object using the ```swift var hidden: Bool``` property on them. However, you should **not** change this variable after the objects have been setup. After setup, the scheme will generally be in use by the table view, and changing this property does not update the table view. Because of this, you should always update the tableview using the visibility operations provided by the TableScheme class.
+You should define the initial state of the these classes when constructing the TableScheme object using the ```swift var hidden: Bool``` property during configuration.
 
 TableScheme provides all of the key methods to update the visibility. Here's an example demonstrating all of them:
 
