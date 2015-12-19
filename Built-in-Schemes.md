@@ -11,15 +11,14 @@ A BasicScheme also supports height, which defaults to using the table height, an
 Example:
 
 ```swift
-builder.buildScheme { (scheme: BasicScheme) in
-    scheme.reuseIdentifier = "ReuseIdentifier"
+builder.buildScheme { (scheme: BasicSchemeBuilder) in
     scheme.height = .Custom(80.0)
-    scheme.configurationHandler = { (cell) in
+    scheme.configurationHandler = { cell in
         cell.textLabel.text = "Tap here to see the next controller"
         cell.accessoryType = .DisclosureIndicator
     }
                     
-    scheme.selectionHandler = { [unowned(unsafe) self] (cell, scheme) in
+    scheme.selectionHandler = { [unowned self] cell, scheme in
         let controller = SomeViewController()
         self.navigationController.pushViewController(controller, animated: true)
     }
@@ -30,7 +29,7 @@ builder.buildScheme { (scheme: BasicScheme) in
 
 This scheme allows you to have a single cell that expands into multiple cells to allow an interface similar to dropdown selection. It inherits from BasicScheme, and requires two Generic types. The first is the type of cell used for the accordion when it isn't expanded, and the second is the type of the cells used when the accordion is expanded. Accordions are allowed to have a different cell type for each expanded cell, and if you're taking advantage of that feature you'll have to make this type the root cell type of all the accordion cells.
 
-An AccordionScheme requires accordionReuseIdentifiers (an array of reuse identifiers for each expanded cell. This array also represents how many expanded cells there are), and an accordionConfigurationHandler to configure the expanded cells. These are required in addition to the BasicScheme requirements since AccordionScheme subclasses it.
+An AccordionScheme requires expandedCellTypes (an array of cell type for each expanded cell. This array also represents how many expanded cells there are), and an accordionConfigurationHandler to configure the expanded cells. These are required in addition to the BasicScheme requirements since AccordionScheme subclasses it.
 
 An AccordionScheme also supports accordionHeights (An array of RowHeight objects representing the height of each expanded cell), and an accordionSelectionHandler (Called when an expanded accordion cell is selected)
 
@@ -39,27 +38,26 @@ An AccordionScheme also supports accordionHeights (An array of RowHeight objects
 Example:
 
 ```swift
-builder.buildSchemeSet { (builder) in
-    builder.name = "Accordion Sample"
+builder.buildSchemeSet { builder in
+    builder.headerText = "Accordion Sample"
     
-    builder.buildScheme { (scheme: AccordionScheme) in
-        scheme.reuseIdentifier = "ReuseIdentifier"
-        scheme.accordionReuseIdentifiers = [String](count: 3, repeatedValue: "ReuseIdentifier")
+    builder.buildScheme { (scheme: AccordionSchemeBuilder) in
+        scheme.accordionReuseIdentifiers = [UITableViewCell.Type](count: 3, repeatedValue: UITableViewCell.self)
         scheme.height = .Custom(44.0)
         scheme.accordionHeights = [.UseTable, .Custom(88.0)]
-        scheme.configurationHandler = { (cell) in 
+        scheme.configurationHandler = { cell in 
             // Configure the cell
         }
         
-        scheme.selectionHandler = { (cell, scheme) in
+        scheme.selectionHandler = { cell, scheme in
             // Called when the collapsed cell is tapped
         }
         
-        scheme.accordionConfigurationHandler = { (cell, index) in
+        scheme.accordionConfigurationHandler = { cell, index in
             // Called when an expanded cell is being configured
         }
         
-        scheme.accordionSelectionHandler = {  (cell, scheme, selectedIndex) in
+        scheme.accordionSelectionHandler = {  cell, scheme, selectedIndex in
             // Called when an expanded cell is tapped
         }
     }
@@ -70,26 +68,25 @@ builder.buildSchemeSet { (builder) in
 
 This scheme allows you to embed an array of cells in your table with one scheme. It takes two Generics. The first is the type of object stored in the array, and the second is the type of cell that will be shown to the user.
 
-An ArrayScheme requires a reuseIdentifier, objects (An array of the objects that will be used), and a configurationHandler which will be called when the cell is configured.
+An ArrayScheme requires objects (An array of the objects that will be used), and a configurationHandler which will be called when the cell is configured.
 
 An ArrayScheme also supports a heightHandler (A closure called when height for the cell is requested; passes in the object), and a selectionHandler for when a row is selected.
 
 Example:
 
 ```swift
-builder.buildScheme { (scheme: ArrayScheme<String, UITableViewCell>) in
-    scheme.reuseIdentifier = "ReuseIdentifier"
+builder.buildScheme { (scheme: ArraySchemeBuilder<String, UITableViewCell>) in
     scheme.objects = ["Foo", "Bar"]
     
-    scheme.heightHandler = { (object) in
+    scheme.heightHandler = { object in
         return .Custom(44.0)
     }
     
-    scheme.configurationHandler = { (cell, object) in
+    scheme.configurationHandler = { cell, object in
         // Configure the cell
     }
     
-    scheme.selectionHandler = { (cell, scheme, object) in
+    scheme.selectionHandler = { cell, scheme, object in
         // Handle selection of a cell
     }
 }
@@ -99,7 +96,7 @@ builder.buildScheme { (scheme: ArrayScheme<String, UITableViewCell>) in
 
 This scheme allows you to present a group of cells that act similar to a radio group. One cell is allowed to be selected at a time, and the selected cell will set the accessoryType to .Checkmark. 
 
-A RadioScheme requires an array of reuseIdentifiers (which will also dictate how many cells the RadioScheme has), and a configurationHandler which will be called for each cell in the RadioScheme.
+A RadioScheme requires an array of cell types (which will also dictate how many cells the RadioScheme has), and a configurationHandler which will be called for each cell in the RadioScheme.
 
 A RadioScheme also supports an array of heights, and a selectionHandler for when a row is selected.
 
@@ -108,14 +105,14 @@ A RadioScheme also supports an array of heights, and a selectionHandler for when
 Example:
 
 ```swift
-builder.buildScheme { (scheme: RadioScheme) in
-    scheme.reuseIdentifiers = [String](count: 3, repeatedValue: "ReuseIdentifier")
+builder.buildScheme { (scheme: RadioSchemeBuilder) in
+    scheme.reuseIdentifiers = [UITableViewCell.Type](count: 5, repeatedValue: UITableViewCell.self)
     
-    scheme.configurationHandler = { (cell, index) in
+    scheme.configurationHandler = { cell, index in
         // Configure the cell
     }
     
-    scheme.selectionHandler = { (cell, scheme, index) in
+    scheme.selectionHandler = { cell, scheme, index in
         // Handle selection of the cell
     }
 }
