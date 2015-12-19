@@ -42,7 +42,7 @@ builder.buildSchemeSet { builder in
     builder.headerText = "Accordion Sample"
     
     builder.buildScheme { (scheme: AccordionSchemeBuilder) in
-        scheme.accordionReuseIdentifiers = [UITableViewCell.Type](count: 3, repeatedValue: UITableViewCell.self)
+        scheme.expandedCellTypes = [UITableViewCell.Type](count: 3, repeatedValue: UITableViewCell.self)
         scheme.height = .Custom(44.0)
         scheme.accordionHeights = [.UseTable, .Custom(88.0)]
         scheme.configurationHandler = { cell in 
@@ -106,7 +106,7 @@ Example:
 
 ```swift
 builder.buildScheme { (scheme: RadioSchemeBuilder) in
-    scheme.reuseIdentifiers = [UITableViewCell.Type](count: 5, repeatedValue: UITableViewCell.self)
+    scheme.expandedCellTypes = [UITableViewCell.Type](count: 5, repeatedValue: UITableViewCell.self)
     
     scheme.configurationHandler = { cell, index in
         // Configure the cell
