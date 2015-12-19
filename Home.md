@@ -9,7 +9,7 @@ Because Swift cannot be compiled into a static library we don't support CocoaPod
 The recommended usage of TableSchemer is to use the closure methods that pass in builder objects.
 
 ```swift
-let tableScheme = TableScheme() { builder in
+let tableScheme = TableScheme(tableView: tableView) { builder in
     builder.buildSchemeSet { builder in
         builder.buildScheme { (builder: BasicSchemeBuilder) in
             // Configure your scheme
