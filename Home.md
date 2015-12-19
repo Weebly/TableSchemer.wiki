@@ -9,9 +9,9 @@ Because Swift cannot be compiled into a static library we don't support CocoaPod
 The recommended usage of TableSchemer is to use the closure methods that pass in builder objects.
 
 ```swift
-let tableScheme = TableScheme() { (builder) in
-    builder.buildSchemeSet { (builder) in
-        builder.buildScheme { (scheme: BasicScheme) in
+let tableScheme = TableScheme() { builder in
+    builder.buildSchemeSet { builder in
+        builder.buildScheme { (builder: BasicSchemeBuilder) in
             // Configure your scheme
         }
     }
@@ -23,7 +23,7 @@ For more details on creating your own TableSchemer schemes check out our [Creati
 
 ### A note about retain cycles
 
-Keep in mind that you may need to have self be unowned when setting configuration blocks. In the buildSchemeSet and buildScheme blocks this isn't needed because those blocks are executed immediately, but the configuration blocks are retained by the schemes. _Due to a bug in Swift you'll need to define these as unowned(unsafe) for now. Otherwise the application crashes at runtime._ 
+Keep in mind that you may need to have self be unowned when setting configuration blocks. In the buildSchemeSet and buildScheme blocks this isn't needed because those blocks are executed immediately, but the configuration blocks are retained by the schemes. 
 
 ## Questions?
 
